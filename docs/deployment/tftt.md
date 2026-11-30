@@ -16,6 +16,7 @@ Use ordinary Worker variables for configuration:
 | `NUXT_OIDC_CLIENT_ID` | The existing Sink confidential Web client ID |
 | `NUXT_OIDC_REDIRECT_URI` | `https://tftt.cc/api/auth/callback` |
 | `NUXT_SITE_ADMIN_EMAILS` | The existing administrator email allowlist |
+| `NUXT_SAFE_BROWSING_DOH` | `https://security.cloudflare-dns.com/dns-query` |
 
 Only these runtime values require encrypted secrets:
 

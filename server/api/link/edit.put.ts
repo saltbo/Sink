@@ -59,6 +59,7 @@ export default eventHandler(async (event) => {
     await detectUnsafeLink(event, link)
 
   const newLink = mergeEditableLink(existingLink, link)
+  await assertLinkDestinationsAllowed(event, newLink)
   await applyEditableLinkPassword(newLink, link.password)
 
   if (!await updateLink(event, newLink, { id: existingLink.id, updatedAt: existingLink.updatedAt })) {

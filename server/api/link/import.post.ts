@@ -83,6 +83,7 @@ export default eventHandler(async (event) => {
       try {
         const slug = normalizeSlug(event, linkData.slug)
         assertSlugIsNotReserved(event, slug)
+        await assertLinkDestinationsAllowed(event, linkData)
         const now = Math.floor(Date.now() / 1000)
         const link = {
           ...linkData,

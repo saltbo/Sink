@@ -54,7 +54,9 @@ export default defineNuxtConfig({
     disableBotAccessLog: false,
     disableAutoBackup: false,
     notFoundRedirect: '',
-    safeBrowsingDoh: '', // Set to DoH URL to enable auto-detection, e.g. https://family.cloudflare-dns.com/dns-query
+    safeBrowsingDoh: '', // Set to DoH URL to enable auto-detection, e.g. https://security.cloudflare-dns.com/dns-query
+    safeBrowsingApiKey: '', // Optional Google Safe Browsing API key, checked when links are created or edited
+    blockedDestinationHosts: '', // Extra comma-separated hostname suffixes non-administrators cannot link to
     webhookUrl: '',
     webhookSecret: '',
     public: {

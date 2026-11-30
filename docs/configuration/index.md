@@ -116,10 +116,16 @@ On Workers, set the same value in Builds and runtime. On Pages, set once, then r
 | `NUXT_NOT_FOUND_REDIRECT`                           | Where to send unknown short codes (**always HTTP 302**)                  |
 | `NUXT_CF_ACCESS_TEAM_DOMAIN` + `NUXT_CF_ACCESS_AUD` | Both set → enable [Cloudflare Access](./cloudflare-access)               |
 | `NUXT_SAFE_BROWSING_DOH`                            | DNS-over-HTTPS URL used to check unsafe domains when `unsafe` is not set |
+| `NUXT_SAFE_BROWSING_API_KEY`                        | Optional Google Safe Browsing API key checked on create and edit         |
+| `NUXT_BLOCKED_DESTINATION_HOSTS`                    | Extra comma-separated host suffixes non-administrators cannot link to    |
 | `NUXT_WEBHOOK_URL`                                  | HTTP(S) URL for [click webhooks](./webhooks)                             |
 | `NUXT_WEBHOOK_SECRET`                               | Optional signing secret starting with `whsec_`                           |
 
-Safe browsing example: Cloudflare Family DNS `https://family.cloudflare-dns.com/dns-query`. See also [Link Features](/features/links).
+Safe browsing example: Cloudflare Security DNS `https://security.cloudflare-dns.com/dns-query` (malware and phishing only) or Family DNS `https://family.cloudflare-dns.com/dns-query`. See also [Link Features](/features/links).
+
+When the safe browsing DNS resolver is configured, redirects re-check the destination being served and return 403 once it is flagged.
+
+Links created, edited, or imported by non-administrators in OIDC mode must point to `http` or `https` domain names. Sink rejects IP addresses, local hosts, the short link host itself, free dynamic DNS and public tunnel zones (built-in list plus `NUXT_BLOCKED_DESTINATION_HOSTS`), and destinations flagged by the safe browsing checks above. Administrators keep the original behavior, where flagged links are only marked unsafe.
 
 ## Advanced defaults (usually leave alone)
 

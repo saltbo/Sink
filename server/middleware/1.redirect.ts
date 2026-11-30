@@ -99,6 +99,12 @@ export default eventHandler(async (event) => {
       const deviceRedirectUrl = getDeviceRedirectUrl(userAgent, link)
       const finalTargetUrl = deviceRedirectUrl ?? targetUrl
 
+      // Destinations can turn malicious after creation; re-check the one being served.
+      if (!link.unsafe && !await isSafeUrl(event, finalTargetUrl, { timeout: 1500, googleSafeBrowsing: false })) {
+        console.warn({ event: 'link.redirect.blocked', slug: link.slug })
+        throw createError({ status: 403, statusText: 'This link has been disabled because its destination is flagged as unsafe' })
+      }
+
       // Password protection check
       if (link.password) {
         const headerPassword = getHeader(event, 'x-link-password')

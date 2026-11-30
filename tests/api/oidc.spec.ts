@@ -97,6 +97,29 @@ describe.sequential('openID Connect session authentication', () => {
       })
       expect(create.status, await create.clone().text()).toBe(201)
 
+      const sessionPost = (path: string, body: unknown, method = 'POST') => fetch(path, {
+        method,
+        body: JSON.stringify(body),
+        headers: {
+          'Content-Type': 'application/json',
+          'Cookie': sessionCookie,
+          'Origin': 'http://localhost',
+        },
+      })
+      const blockedSlug = `oidc-blocked-${crypto.randomUUID()}`
+      const blockedCreate = await sessionPost('/api/link/create', { slug: blockedSlug, url: 'https://phish.twilightparadox.com/?verify' })
+      expect(blockedCreate.status).toBe(403)
+      expect((await sessionPost('/api/link/create', { slug: blockedSlug, url: 'https://example.com/', geo: { US: 'http://203.0.113.5/' } })).status).toBe(403)
+      expect((await sessionPost('/api/link/upsert', { slug: blockedSlug, url: 'http://localhost/chain' })).status).toBe(403)
+      expect((await sessionPost('/api/link/edit', { slug, url: 'https://x.duckdns.org/login' }, 'PUT')).status).toBe(403)
+      const blockedImport = await sessionPost('/api/link/import', {
+        version: '1.0',
+        links: [{ slug: blockedSlug, url: 'https://x.ngrok-free.app/' }],
+      })
+      expect(blockedImport.status).toBe(200)
+      await expect(blockedImport.json()).resolves.toMatchObject({ success: 0, failed: 1 })
+      expect((await fetch(`/api/link/query?slug=${blockedSlug}`, { headers: { Cookie: sessionCookie } })).status).toBe(404)
+
       expect((await fetchWithAuth(`/api/link/query?slug=${slug}`)).status).toBe(401)
       expect((await fetchWithAuth('/api/link/upsert', {
         method: 'POST',
