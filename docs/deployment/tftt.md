@@ -23,6 +23,8 @@ Only these runtime values require encrypted secrets:
 - `NUXT_CF_API_TOKEN`: analytics read access.
 - `NUXT_OIDC_CLIENT_SECRET`: the existing Realmroot client credential.
 - `NUXT_OIDC_SESSION_SECRET`: the existing session encryption/signing key.
+- `NUXT_SAFE_BROWSING_API_KEY`: Google Safe Browsing lookups. The key lives in the
+  `saltbo` Google Cloud project (`tidy-weaver-515723-n3`), restricted to the Safe Browsing API.
 
 Keep the client and session secrets stable during ordinary deployments. OIDC mode
 does not use `NUXT_SITE_TOKEN`. The old `NUXT_AUTH_*`, `NUXT_PUBLIC_AUTH_*`, and
